@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starbound: Pop Star Career Simulator</title>
+<meta name="claude:search" content="A dark, modern pop star career simulator. Write songs, release singles, EPs and albums, sign with labels or stay independent, apply to festivals like Coachella, go on tour, get award nominations, post on TikTok, Instagram, X and YouTube, check your mail inbox and collab with other artists.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060d;--card:#0d1020;--line:rgba(255,255,255,.1);--ink:#e8ebff;--mut:#8b92b8;--a:#7c3aed;--b:#3b82f6;--ok:#34d399;--bad:#f87171;--g:linear-gradient(135deg,#7c3aed,#3b82f6);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px) 0 0/22px 22px;color:var(--ink);font:15px/1.55 'Sora',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(500px 400px at -5% 25%,rgba(59,130,246,.16),transparent),radial-gradient(500px 400px at 105% 80%,rgba(124,58,237,.16),transparent)}
+#app{position:relative;max-width:1080px;margin:0 auto;padding:18px 16px 60px}
+.eyebrow{font:700 .68rem 'JetBrains Mono',monospace;letter-spacing:.28em;text-transform:uppercase;color:#4d8dff}
+.eyebrow.mu{color:var(--mut)}
+h2{font-size:1rem;margin:0 0 10px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.m{color:var(--mut);font-size:.86rem}
+.btn{font:700 .86rem 'Sora',sans-serif;letter-spacing:.04em;background:var(--g);color:#fff;border:0;border-radius:12px;padding:11px 18px;cursor:pointer;margin:4px 8px 4px 0;box-shadow:0 6px 22px rgba(59,130,246,.28)}
+.btn.ghost{background:transparent;border:1px solid rgba(77,141,255,.45);color:#6ea4ff;box-shadow:none}
+.btn.big{padding:15px 26px;font-size:1rem}.btn.full{width:100%;margin:6px 0}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,.chip:focus-visible,.mrow:focus-visible{outline:2px solid #6ea4ff;outline-offset:2px}
+.hero{text-align:center;padding:48px 0 20px}
+.ttl{font:800 clamp(3.2rem,19vw,5.6rem)/.95 'Sora',sans-serif;margin:22px 0 14px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .btn{display:block;width:min(100%,300px);margin:12px auto}
+.foot{color:var(--mut);font-size:.82rem;margin-top:40px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.top h1{font-size:1.5rem;margin:2px 0 0;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+@media(min-width:1000px){.stats{grid-template-columns:repeat(6,1fr)}}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.st b{display:block;font-size:.98rem;margin-top:2px}
+.bar{height:4px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 14px}
+.tab{position:relative;font:700 .8rem 'Sora',sans-serif;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--g);color:#fff;border-color:transparent}
+.badge{position:absolute;top:-5px;right:-3px;background:var(--bad);color:#fff;border-radius:9px;font-size:.68rem;padding:0 6px}
+.row{padding:11px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.tag{display:inline-block;font:700 .65rem 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;background:rgba(124,58,237,.25);color:#b9a2ff;border-radius:6px;padding:2px 8px;margin-left:8px}
+.tag.ok{background:rgba(52,211,153,.18);color:var(--ok)}.tag.bad{background:rgba(248,113,113,.18);color:var(--bad)}
+.song{display:flex;gap:8px;align-items:center;padding:6px 0}
+input[type=text]{font:inherit;width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#080a16;color:var(--ink)}
+.chip{font:600 .82rem 'Sora',sans-serif;border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin:3px 6px 3px 0;background:transparent;color:var(--mut);cursor:pointer}
+.chip.on{border-color:#4d8dff;color:#fff;background:rgba(59,130,246,.2)}
+.app{border-left:3px solid}
+.cm{font-size:.84rem;color:var(--mut);margin:2px 0}
+.mrow{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;padding:12px 4px;cursor:pointer}
+.mrow.un b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#4d8dff;margin-right:8px}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1b2040;border:1px solid rgba(77,141,255,.5);padding:11px 18px;border-radius:12px;font-weight:600;max-width:90vw;display:none;z-index:9}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
+.side{position:sticky;top:14px;height:calc(100vh - 28px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:14px}
+.brand{font:700 .78rem 'JetBrains Mono',monospace;letter-spacing:.24em;color:#6ea4ff;padding:4px 6px}
+.grp{display:flex;flex-direction:column;gap:3px}.grp .eyebrow{padding:0 8px 4px}
+.sn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font:600 .88rem 'Sora',sans-serif;background:none;border:0;color:var(--mut);padding:9px 10px;border-radius:10px;cursor:pointer}
+.sn:hover{color:#fff;background:rgba(255,255,255,.05)}.sn.on{background:var(--g);color:#fff}.sn .badge{position:static}
+.sn:focus-visible{outline:2px solid #6ea4ff;outline-offset:2px}
+.cheats{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}.cb{width:100%;margin:3px 0;padding:8px 12px;font-size:.78rem}
+.land{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;min-height:80vh;padding:24px 0}
+.ttl2{font:800 clamp(3rem,11vw,5.6rem)/1 'Sora',sans-serif;margin:14px 0;background:linear-gradient(100deg,#a78bfa,#60a5fa 55%,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:1.05rem;max-width:34ch;margin:0 0 26px}
+.ticket{border:1.5px dashed rgba(167,139,250,.55);border-radius:22px;padding:24px;background:linear-gradient(160deg,rgba(124,58,237,.2),rgba(59,130,246,.07));transform:rotate(1.5deg)}
+.ticket ul{list-style:none;padding:0;margin:16px 0}.ticket li{padding:9px 0;border-top:1px solid var(--line)}.ticket li::before{content:"✦ ";color:#7c9cff}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow-x:auto;align-items:center}.grp{flex-direction:row;align-items:center}.grp .eyebrow,.brand{display:none}.sn{white-space:nowrap;width:auto}.cheats{margin-top:0;border-top:0;padding-top:0;display:flex;flex-wrap:nowrap;gap:4px}.cb{width:auto;white-space:nowrap}.land{grid-template-columns:1fr;min-height:0}.ticket{transform:none}}
+</style></head>
+<body><div id="app"></div><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),P=a=>a[RI(0,a.length-1)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const money=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US'),num=n=>Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='starbound-save-v2';
+let S=null,scr='title',tab='home',sel=new Set(),rt='',nm='',gen='Pop',concept='',openMail=null,wealth='poor',maxab=false,cheats=false;
+const sk=()=>S.skill=(S.ab.dance+S.ab.vocal+S.ab.rap)/3;
+const GENRES=['Pop','K-pop','R&B pop','Dance pop','Indie pop','Rock pop'];
+const W1=['Midnight','Glitter','Heartbeat','Neon','Velvet','Cherry','Gravity','Daydream','Electric','Paper','Golden','Satellite','Honey','Static','Lucky'];
+const W2=['Kisses','Summer','Mirror','Rush','Lights','Love','Skyline','Confetti','Fever','Runaway','Wonder','Crush','Echo','Dancefloor','Promise'];
+const LABELS=[
+{id:'velvet',n:'Velvet Room Records',fame:15,adv:2000,cut:.25,boost:1.15,len:3,tag:'Small indie label. Creative freedom and a friendly team, but a small budget.'},
+{id:'neon',n:'Neon Bloom Music',fame:40,adv:15000,cut:.4,boost:1.4,len:4,tag:'Hot pop label with big playlist pushes and a real marketing team.'},
+{id:'starlight',n:'Starlight Music Group',fame:70,adv:80000,cut:.55,boost:1.8,len:5,tag:'Major label. Giant budgets, global reach, and they keep over half the money.'}];
+const TOURS=[
+{n:'Club tour',minFans:150,cities:4,cap:300,price:12,wks:2},
+{n:'Theatre tour',minFans:3000,cities:8,cap:2500,price:35,wks:3},
+{n:'Arena tour',minFans:40000,cities:16,cap:15000,price:75,wks:5},
+{n:'Stadium world tour',minFans:400000,cities:30,cap:55000,price:120,wks:8}];
+const FESTS=[
+{n:'Governors Ball',fame:10,pay:2500,k:1},{n:'Lollapalooza',fame:30,pay:15000,k:3},{n:'Tomorrowland',fame:45,pay:50000,k:5},
+{n:'Glastonbury',fame:60,pay:120000,k:8},{n:'Coachella',fame:75,pay:300000,k:12}];
+const APPS=[
+{id:'tiktok',n:'TikTok',c:'#ff2d6f',act:'Post a dance video',v:.16},
+{id:'instagram',n:'Instagram',c:'#c13584',act:'Post a photo carousel',v:.08},
+{id:'x',n:'X (Twitter)',c:'#8b92b8',act:'Post a tweet',v:.06},
+{id:'youtube',n:'YouTube',c:'#ff2a2a',act:'Upload a music video',v:.1}];
+const PARTNERS=[
+{n:'Nova Rae',k:'rising dance-pop star',fame:15,q:15},{n:'Ava Lumière',k:'pop vocal powerhouse',fame:25,q:25},
+{n:'Tessa Swann',k:'storytelling songwriter',fame:35,q:30},{n:'Kai Montero',k:'Latin pop heartthrob',fame:45,q:35},
+{n:'Selene Vale',k:'global R&B queen',fame:60,q:40},{n:'The Midnight Kids',k:'stadium rock band',fame:75,q:50}];
+const CMTS=['this one is on repeat','tour when??','ate and left no crumbs','iconic, no notes','my neighbours know every word now','crying in the club','number one in my heart','the bridge!!! the BRIDGE','you have to come to my city','playing this at my wedding'];
+const USERS=['pixelmoth','sunnyd4y','glitterbug','lunarlex','neonkid','candyfloss','bassdrop','velvetfan','starchaser','cloud9'];
+const LB=id=>LABELS.find(l=>l.id==id);
+const FT=f=>f<10?'Unknown':f<25?'Local buzz':f<45?'Rising star':f<70?'Pop star':f<90?'Global icon':'Living legend';
+const yr=()=>Math.floor((S.week-1)/52)+1,wk=()=>((S.week-1)%52)+1;
+function load(){try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r);if(S&&!S.ab)S.ab={dance:S.skill,vocal:S.skill,rap:S.skill}}catch(e){}}
+function save(){try{if(S)localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function log(m){S.log.unshift('Week '+S.week+': '+m);S.log.length=Math.min(S.log.length,30)}
+function mail(from,subj,body,kind){S.mail.unshift({id:S.mid++,from,subj,body,wk:S.week,read:false,kind:kind||'info'});S.mail.length=Math.min(S.mail.length,40)}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200)}
+const bar=(v,m)=>`<div class="bar"><i style="width:${clamp(v/m*100,0,100)}%"></i></div>`;
+const addFame=n=>S.fame=clamp(S.fame+n,0,100),addHype=n=>S.hype=clamp(S.hype+n,0,100);
+
+/* ---------- start ---------- */
+function titleView(){return `<div class="land"><div><div class="eyebrow">A pop career simulator</div><h1 class="ttl2">Starbound</h1><p class="lead">Start in a bedroom studio. Chase labels or stay independent, play the big festivals, collect trophies and build a fandom that fills stadiums.</p>
+<div>${S?`<button class="btn big" onclick="scr='game';render()">▷ Continue as ${S.name}</button>`:''}<button class="btn big ghost" onclick="scr='setup';render()">✦ New game</button></div>${S?'<p class="m">Starting a new game replaces your saved career.</p>':''}</div>
+<div class="ticket"><div class="eyebrow">Admit one, main stage</div><ul><li>Four social apps to grow on</li><li>Apply to Coachella, Glastonbury and more</li><li>Collab with global stars</li><li>Three labels, or stay independent</li><li>Your own mail inbox</li></ul><div class="eyebrow mu">Tonight’s headliner: you</div></div></div>`}
+function titleViewOld(){return `<div class="hero"><div class="eyebrow">Pop star career simulation</div><h1 class="ttl">STAR<br>BOUND</h1><div class="eyebrow mu">Superstar edition</div><div class="eyebrow mu" style="margin-top:6px">v3.0.0</div>
+<div style="margin-top:44px">${S?`<button class="btn big" onclick="scr='game';render()">▷ CONTINUE as ${S.name}</button>`:''}
+<button class="btn big ghost" onclick="scr='setup';render()">✦ NEW GAME</button></div>
+${S?'<p class="m">Starting a new game replaces your saved career.</p>':''}
+<p class="foot">Write ✦ Release ✦ Sign ✦ Tour ✦ Dominate</p></div>`}
+function setup(){return `<div class="hero" style="padding-top:24px"><div class="eyebrow">New career</div><h1 class="ttl" style="font-size:clamp(2.4rem,13vw,3.8rem)">${esc(nm||'Your Name')}</h1></div>
+<div class="card"><h2>Stage name</h2><input type="text" id="nm" maxlength="24" placeholder="Nova Starr" value="${esc(nm)}" oninput="nm=this.value;document.querySelector('.ttl').textContent=nm||'Your Name'">
+<h2 style="margin-top:16px">Sound</h2><div>${GENRES.map(g=>`<button class="chip ${g==gen?'on':''}" onclick="gen='${g}';render()">${g}</button>`).join('')}</div>
+<h2 style="margin-top:16px">Your background</h2><div>${[['poor','From nothing ($300)'],['mid','Middle class ($5,000)'],['rich','Wealthy family ($75,000)']].map(([k,n])=>`<button class="chip ${wealth==k?'on':''}" onclick="wealth='${k}';render()">${n}</button>`).join('')}</div>
+<h2 style="margin-top:16px">Abilities</h2><div><button class="chip ${!maxab?'on':''}" onclick="maxab=false;render()">Start from scratch</button><button class="chip ${maxab?'on':''}" onclick="maxab=true;render()">Dance, vocal and rap at max</button></div>
+<h2 style="margin-top:16px">How do you start?</h2>
+<button class="btn full" onclick="start(0)">Go independent</button><div class="m">Keep all your money, pay for everything. You can join a label later.</div>
+<button class="btn full ghost" onclick="start(1)">Sign with Velvet Room now</button><div class="m">$2,000 advance and free releases, but they take a cut.</div>
+<button class="btn full ghost" onclick="start(2)">Audition as a K-pop trainee</button><div class="m">Start small with better training, then work toward your debut.</div>
+<button class="btn ghost" style="margin-top:14px" onclick="scr='title';render()">Back</button></div>`}
+function start(m){const ab0=maxab?10:1;
+ S={name:esc((nm||'Nova Starr').trim()),genre:m==2?'K-pop':gen,fandom:P(['Starlets','Moonbeams','Glowies','Sparkles']),wins:0,week:1,cash:{poor:300,mid:5000,rich:75000}[wealth],fame:0,fans:wealth=='rich'?300:100,hype:10,energy:100,skill:ab0,ab:{dance:ab0,vocal:ab0,rap:ab0},label:null,songs:[],rel:[],log:[],mail:[],mid:1,pend:[],booked:{},collabs:{},cd:{},posted:{},social:{tiktok:20,instagram:30,x:50,youtube:10},feed:{tiktok:[],instagram:[],x:[],youtube:[]},awards:[],seen:{},fests:{},aud:{},tours:0,nid:1,award:null};
+ if(m){S.label={id:'velvet',left:3};S.cash+=2000;log('You signed with Velvet Room Records and got a $2,000 advance.')}
+ if(m==2){if(!maxab){S.skill=3;S.ab={dance:3,vocal:3,rap:3}}S.fans=20;S.log=[];log('You passed the audition and became a trainee at Velvet Room.')}
+ if(!m)log('You started your career as an independent artist.');
+ mail('Starbound HQ','Welcome to your career!','Write songs in the Studio, release them, and check this inbox for festival bookings, award nominations, label offers and collab replies.');
+ scr='game';tab='home';render()}
+
+/* ---------- game logic ---------- */
+function resolve(p){
+ if(p.k=='fest'){const f=FESTS[p.i],ok=Math.random()<clamp(.3+(S.fame-f.fame)/50+S.hype/300,.12,.92);
+  if(ok){S.booked[f.n]=1;mail(f.n+' Booking Team','You’re in! '+f.n,'Great news, you have a slot on the lineup. Head to the Stage tab to play your set.','good')}
+  else{S.fests[f.n]=S.week-20;mail(f.n+' Booking Team','Application update: '+f.n,'Thank you for applying. We could not offer you a slot this time. Build your fame and try again in a few weeks.','bad')}}
+ else{const t=PARTNERS[p.i],ok=Math.random()<clamp(.2+(S.fame-t.fame)/60+S.hype/300,.1,.85);
+  if(ok){S.collabs[t.n]=1;mail(t.n+'’s team','Collab accepted','They loved your demo and want to work with you. Head to the Studio to record a song together.','good')}
+  else mail(t.n+'’s team','Collab request: not right now','Thanks for reaching out. Their schedule is full, but keep growing and ask again later.','bad')}}
+function tick(){
+ let inc=0,st=0;
+ S.rel.forEach(r=>{r.age++;const d=Math.max(.04,Math.pow(.82,r.age)),s=Math.round(r.cs*r.mult*(S.fans/2+40)*d),l=LB(r.label);r.streams+=s;st+=s;inc+=s*.01*(l?1-l.cut:1)});
+ const ex=Math.round(S.fame*4);S.cash=Math.max(0,S.cash+inc-ex);
+ S.hype=Math.max(0,S.hype*.88-1);S.energy=Math.min(100,S.energy+40);S.week++;
+ S.pend=S.pend.filter(p=>{if(p.due>S.week)return true;resolve(p);return false});
+ if(S.week%26==0){
+  const name=(S.week/26)%2?'Glitter Music Awards':'Golden Mic Awards',rc=S.rel.filter(r=>r.wk>S.week-27),best=l=>l.slice().sort((x,y)=>y.cs-x.cs)[0];
+  const cats=[['Song of the Year',best(rc.filter(r=>r.type=='Single'))],['Album of the Year',best(rc.filter(r=>r.type!='Single'))]];
+  if(S.fame<60)cats.push(['Best New Artist',best(rc)]);
+  const noms=cats.filter(c=>c[1]&&c[1].cs>=40).map(c=>({cat:c[0],w:c[1].t,cs:c[1].cs}));
+  S.award={name,done:false,noms,res:null};
+  if(noms.length)mail(name+' Committee','You’re nominated!','Congratulations, you earned '+noms.length+' nomination(s): '+noms.map(n=>n.cat).join(', ')+'. Walk the red carpet in the Stage tab.','good');
+  else mail(name+' Committee','Nominations announced','You were not nominated this year. Release stronger music before the next ceremony.','bad')}
+ LABELS.forEach(l=>{if(S.fame>=l.fame&&!S.seen[l.id]){S.seen[l.id]=1;mail(l.n+' A&R','We’d like to meet you','We have been watching your rise. Check the Label tab if you would like to talk contracts.','good')}});
+ return{inc,ex,st}}
+function nextWeek(){const o=tick();toast('+'+money(o.inc)+' from '+num(o.st)+' streams'+(o.ex?', costs '+money(o.ex):''));render()}
+function write(){if(S.energy<15)return toast('Too tired. Move to the next week to recover.');
+ S.energy-=15;{const k=P(['vocal','rap','dance']);S.ab[k]=Math.min(10,S.ab[k]+.15);sk()}
+ const q=clamp(Math.round(15+S.skill*6+R(0,35)+(S.label?4:0)),5,100),t=P(W1)+' '+P(W2);
+ S.songs.push({id:S.nid++,t,q,out:false});toast('Wrote “'+t+'” (quality '+q+')');render()}
+function train(k){if(S.cash<200)return toast('Training costs $200.');if(S.energy<10)return toast('Too tired. Needs 10 energy.');
+ S.cash-=200;S.energy-=10;S.ab[k]=Math.min(10,S.ab[k]+.8);sk();toast('Your '+k+' got stronger.');render()}
+function cheat(k){
+ if(k=='cash')S.cash+=100000;if(k=='fans')S.fans+=100000;if(k=='fame')S.fame=100;if(k=='hype')S.hype=100;if(k=='energy')S.energy=100;
+ if(k=='abil'){S.ab={dance:10,vocal:10,rap:10};sk()}
+ if(k=='weeks'){for(let i=0;i<4;i++)tick()}
+ toast('Cheat used.');render()}
+function cheatPanel(){return `<div class="cheats"><button class="sn" onclick="cheats=!cheats;render()"><span>🛠 Cheats</span><span>${cheats?'−':'+'}</span></button>${cheats?[['cash','+$100,000'],['fans','+100,000 fans'],['fame','Max fame'],['hype','Max hype'],['energy','Refill energy'],['abil','Max abilities'],['weeks','Skip 4 weeks']].map(([k,n])=>`<button class="btn ghost cb" onclick="cheat('${k}')">${n}</button>`).join(''):''}</div>`}
+function side(){const u=unread(),G=[['Career',[['home','🏠','Home'],['studio','🎤','Studio'],['label','💿','Label']]],['Live',[['stage','🎪','Stage']]],['Online',[['social','📱','Social'],['mail','✉️','Mail']]]];
+ return `<div class="brand">✦ STARBOUND</div>`+G.map(([g,it])=>`<div class="grp"><div class="eyebrow mu">${g}</div>${it.map(([k,ic,n])=>`<button class="sn ${tab==k?'on':''}" onclick="tab='${k}';render()"><span>${ic} ${n}</span>${k=='mail'&&u?`<span class="badge">${u}</span>`:''}</button>`).join('')}</div>`).join('')+cheatPanel()}
+function askCollab(i){const t=PARTNERS[i];S.pend.push({k:'collab',i,due:S.week+1});S.cd[t.n]=S.week;toast('Request sent. Check your mail next week.');render()}
+function recCollab(i){const t=PARTNERS[i];if(S.energy<20)return toast('Too tired. Needs 20 energy.');
+ S.energy-=20;{const k=P(['vocal','rap','dance']);S.ab[k]=Math.min(10,S.ab[k]+.1);sk()}
+ const q=clamp(Math.round(15+S.skill*6+R(0,35)+t.q+(S.label?4:0)),5,100),ti=P(W1)+' '+P(W2)+' (feat. '+t.n+')';
+ S.songs.push({id:S.nid++,t:ti,q,out:false,feat:t.n});toast('Recorded “'+ti+'” (quality '+q+')');render()}
+function tg(id){sel.has(id)?sel.delete(id):sel.add(id);render()}
+function release(){
+ const sg=S.songs.filter(s=>sel.has(s.id)),n=sg.length;
+ if(!n)return toast('Pick at least one song.');
+ if(n==2)return toast('Pick 1 song, 3 to 5 songs, or 6 or more.');
+ const type=n==1?'Single':n<=5?'EP':'Album',cost=S.label?0:{Single:150,EP:500,Album:1500}[type];
+ if(S.cash<cost)return toast('You need '+money(cost)+' to release this.');
+ S.cash-=cost;
+ const t=esc(rt.trim())||(n==1?sg[0].t:P(W1)+' '+P(W2)),aq=sg.reduce((a,s)=>a+s.q,0)/n,l=S.label?LB(S.label.id):null;
+ const cs=aq*(1+S.hype/100)*(l?l.boost:1)+S.fame/5,mult={Single:1,EP:1.5,Album:2.2}[type],pos=Math.max(1,101-Math.round(cs*.85));
+ const cb=(concept?1.15:1)*(sg.some(s=>s.feat)?1.3:1),gain=Math.round(cs*mult*cb*(5+S.fans*.01)*.5);
+ S.rel.push({t,type,q:aq,cs,mult,age:0,streams:0,wk:S.week,pos,label:l?l.id:null});
+ sg.forEach(s=>s.out=true);S.fans+=gain;addFame(Math.round(cs/10*mult*.6));addHype(15*mult);
+ log('Released the '+(concept?concept.toLowerCase()+' ':'')+type.toLowerCase()+' “'+t+'”, peaking at #'+pos+' on the Top 100.');
+ if(pos<=5){S.wins++;addFame(2);log('You won first place on Music Core with “'+t+'”!')}
+ if(S.label&&--S.label.left<=0){log('Your contract with '+l.n+' is complete. You are independent again.');S.label=null}
+ concept='';sel.clear();rt='';toast(type+' out! Peaked at #'+pos+', +'+num(gain)+' fans');render()}
+function sign(id){const l=LB(id);if(S.label)return;S.label={id,left:l.len};S.cash+=l.adv;log('Signed with '+l.n+' for '+l.len+' releases. Advance: '+money(l.adv)+'.');toast('Signed! '+money(l.adv)+' advance');render()}
+function audition(id){const l=LB(id);if(S.label)return;
+ if(S.aud[id]&&S.week-S.aud[id]<4)return toast('Wait a few weeks before auditioning again.');
+ if(S.energy<20)return toast('Too tired. Needs 20 energy.');
+ S.energy-=20;S.aud[id]=S.week;
+ const p=clamp(.05+S.skill*.03+S.fame/(l.fame*3)+S.hype/400,.05,.7);
+ if(Math.random()<p){log('Your audition for '+l.n+' impressed the execs!');sign(id)}
+ else{log(l.n+' passed on your audition.');toast('They passed this time. Try again in 4 weeks.');render()}}
+function leave(){const l=LB(S.label.id),fee=Math.round(l.adv*.3);if(S.cash<fee)return toast('Buyout costs '+money(fee)+'.');
+ S.cash-=fee;S.label=null;log('You bought out your contract with '+l.n+' for '+money(fee)+'. Independent again.');render()}
+function tour(i){const t=TOURS[i],cost=40+i*5;
+ if(S.fans<t.minFans)return toast('You need '+num(t.minFans)+' fans.');if(S.energy<cost)return toast('Too tired. Needs '+cost+' energy.');
+ const e0=S.energy,sold=Math.round(Math.min(t.cap,S.fans*.1*R(.7,1.3)*(1+S.hype/200))),net=sold*t.price*t.cities*.65*(S.label?.85:1);
+ for(let k=0;k<t.wks;k++)tick();
+ S.energy=Math.max(5,e0-cost);S.cash+=net;S.fans+=Math.round(sold*t.cities*.05);addFame(2+i*2);addHype(20);S.tours++;
+ log('Finished the '+t.n+': '+(sold>=t.cap?'sold out every night':'averaged '+num(sold)+' fans a night')+' and earned '+money(net)+'.');toast(t.n+' done: '+money(net));render()}
+function applyFest(i){const f=FESTS[i];if(S.fame<f.fame*.5)return toast('Too early. Grow your fame first.');
+ S.pend.push({k:'fest',i,due:S.week+1});toast('Application sent. Check your mail next week.');render()}
+function playFest(i){const f=FESTS[i];if(!S.booked[f.n])return;if(S.energy<25)return toast('Too tired. Needs 25 energy.');
+ S.energy-=25;delete S.booked[f.n];S.fests[f.n]=S.week;
+ const roll=R(0,50)+S.skill*2+S.ab.dance*2+S.hype/4,tier=roll>70?'legendary':roll>45?'great':'shaky',m={legendary:1.5,great:1,shaky:.5}[tier];
+ const pay=f.pay*m,fg=Math.round((200+S.fans*.03)*f.k*m);S.cash+=pay;S.fans+=fg;addHype(15*m);addFame(Math.round(1+f.k*.4*m));
+ log('Your set at '+f.n+' was '+tier+'. Paid '+money(pay)+', +'+num(fg)+' fans.');toast('A '+tier+' set at '+f.n+'!');render()}
+function attend(){const a=S.award;if(!a||a.done||!a.noms.length)return;if(S.energy<15)return toast('Too tired. Needs 15 energy.');S.energy-=15;
+ a.res=a.noms.map(n=>({cat:n.cat,w:n.w,won:Math.random()<clamp(.1+n.cs/220+S.fame/500,.08,.8)}));a.done=true;addHype(10);
+ a.res.filter(x=>x.won).forEach(x=>{S.awards.push(x.cat+', '+a.name+' (“'+x.w+'”)');addFame(4);S.fans+=Math.round(200+S.fans*.05);addHype(10)});
+ log('You attended the '+a.name+' and won '+a.res.filter(x=>x.won).length+' trophy(s).');render()}
+function fanmeet(){if(S.energy<20)return toast('Too tired. Needs 20 energy.');S.energy-=20;const g=Math.round(100+S.fans*.02),p=Math.round(S.fans*.05);S.fans+=g;S.cash+=p;addHype(8);addFame(1);log('Your '+S.fandom+' fan meeting was a hit: +'+num(g)+' fans and '+money(p)+' in merch.');toast('Fan meeting! +'+num(g)+' fans');render()}
+function post(id){const a=APPS.find(x=>x.id==id);if(S.posted[id]===S.week)return toast('You already posted on '+a.n+' this week.');
+ S.posted[id]=S.week;let g=Math.round((5+S.social[id]*R(.01,.06)+S.fans*.003)*(id=='tiktok'?1+S.ab.dance/10:1));const v=Math.random()<a.v;if(v)g*=6;
+ S.social[id]+=g;S.fans+=Math.round(g*.4*(v?2:1));addHype(v?15:3);
+ for(let i=0;i<RI(1,3);i++)S.feed[id].unshift('@'+P(USERS)+RI(1,99)+': '+P(CMTS));S.feed[id].length=Math.min(S.feed[id].length,4);
+ toast(v?'It went viral on '+a.n+'! +'+num(g)+' followers':'+'+num(g)+' followers on '+a.n);render()}
+function rd(id){const m=S.mail.find(x=>x.id==id);openMail=openMail==id?null:id;if(m)m.read=true;render()}
+function readAll(){S.mail.forEach(m=>m.read=true);render()}
+
+/* ---------- views ---------- */
+const unread=()=>S.mail.filter(m=>!m.read).length;
+function head(){const l=S.label?LB(S.label.id):null;
+ return `<div class="top"><div><div class="eyebrow">${S.genre}, year ${yr()}, week ${wk()}</div><h1>${S.name}</h1><div class="m">${l?'Signed to '+l.n:'Independent'}, fandom: ${S.fandom}</div></div><button class="btn ghost" onclick="scr='title';render()">Menu</button></div>
+<div class="stats"><div class="st"><span class="eyebrow mu">Cash</span><b>${money(S.cash)}</b></div><div class="st"><span class="eyebrow mu">Fans</span><b>${num(S.fans)}</b></div>
+<div class="st"><span class="eyebrow mu">${FT(S.fame)}</span><b>Fame ${Math.round(S.fame)}</b>${bar(S.fame,100)}</div>
+<div class="st"><span class="eyebrow mu">Hype</span><b>${Math.round(S.hype)}</b>${bar(S.hype,100)}</div>
+<div class="st"><span class="eyebrow mu">Energy</span><b>${Math.round(S.energy)}</b>${bar(S.energy,100)}</div>
+<div class="st"><span class="eyebrow mu">Skill</span><b>${S.skill.toFixed(1)}/10</b>${bar(S.skill,10)}</div></div>`}
+function nav(){const u=unread();return `<div class="tabs" role="tablist">${[['home','Home'],['studio','Studio'],['label','Label'],['stage','Stage'],['social','Social'],['mail','Mail']].map(([k,n])=>`<button class="tab ${tab==k?'on':''}" role="tab" onclick="tab='${k}';render()">${n}${k=='mail'&&u?`<span class="badge">${u}</span>`:''}</button>`).join('')}</div>`}
+function home(){return `<div class="card"><h2>Your week</h2><p class="m">Spend energy on songs, shows and events, then move on. Streams from your releases pay out each week. Posting on social apps is free.</p><button class="btn big" onclick="nextWeek()">Next week</button></div>
+<div class="card"><h2>Releases</h2>${S.rel.length?S.rel.slice().reverse().map(r=>`<div class="row"><b>${r.t}</b><span class="tag">${r.type}</span><div class="m">Peaked at #${r.pos} on the Top 100, ${num(r.streams)} streams${r.label?', on '+LB(r.label).n:', independent'}</div></div>`).join(''):'<p class="m">Nothing out yet. Write songs in the Studio, then release them.</p>'}</div>
+<div class="card"><h2>Trophy shelf</h2><p class="m">Music show wins: ${S.wins||0}</p>${S.awards.length?S.awards.map(a=>`<div class="row">🏆 ${a}</div>`).join(''):'<p class="m">Award shows happen every 26 weeks.</p>'}</div>
+<div class="card"><h2>News</h2>${S.log.slice(0,8).map(l=>`<div class="row m">${l}</div>`).join('')}</div>`}
+function studio(){const un=S.songs.filter(s=>!s.out),n=sel.size,type=n==1?'Single':n>=3&&n<=5?'EP':n>=6?'Album':'',cost=S.label?0:{Single:150,EP:500,Album:1500}[type]||0;
+ const cl=PARTNERS.map((p,i)=>{const pend=S.pend.some(x=>x.k=='collab'&&x.i==i),cd=S.cd[p.n]!=null&&S.week-S.cd[p.n]<6;
+  return `<div class="row"><b>${p.n}</b><span class="tag">${p.k}</span><div class="m">Adds +${p.q} song quality. Best at fame ${p.fame}+.</div>${S.collabs[p.n]?`<button class="btn" onclick="recCollab(${i})">Record a song together (20 energy)</button>`:`<button class="btn ghost" ${pend||cd?'disabled':''} onclick="askCollab(${i})">${pend?'Waiting for a reply':cd?'Try again later':'Send collab request'}</button>`}</div>`}).join('');
+ return `<div class="card"><h2>Write and practice</h2><button class="btn" onclick="write()">Write a song (15 energy)</button></div>
+<div class="card"><h2>Abilities</h2><p class="m">Train each ability for $200 and 10 energy. Higher abilities mean better songs. Dance also boosts festival sets and TikTok.</p>${[['vocal','Vocal'],['dance','Dance'],['rap','Rap']].map(([k,n])=>`<div class="row"><b>${n}</b> ${S.ab[k].toFixed(1)}/10${bar(S.ab[k],10)}<button class="btn ghost" style="margin-top:8px" ${S.ab[k]>=10?'disabled':''} onclick="train('${k}')">Train ${n.toLowerCase()} ($200, 10 energy)</button></div>`).join('')}</div>
+<div class="card"><h2>Release music</h2>${un.length?un.map(s=>`<label class="song"><input type="checkbox" ${sel.has(s.id)?'checked':''} onchange="tg(${s.id})"> <span>${s.t} <span class="m">quality ${s.q}</span></span></label>`).join(''):'<p class="m">No unreleased songs. Write some first.</p>'}
+<p class="m">Pick 1 song for a single, 3 to 5 for an EP, or 6 or more for an album.</p>
+<p class="m">Comeback concept (+15% fans)</p><div>${['Girl crush','Cute','Retro','Dark','Summer'].map(c=>`<button class="chip ${c==concept?'on':''}" onclick="concept=concept=='${c}'?'':'${c}';render()">${c}</button>`).join('')}</div>
+<input type="text" maxlength="30" placeholder="Title (optional)" value="${rt.replace(/"/g,'&quot;')}" oninput="rt=this.value" style="margin:10px 0">
+<button class="btn" onclick="release()" ${n&&n!=2?'':'disabled'}>${type?'Release '+type.toLowerCase()+(S.label?' (label pays)':' for '+money(cost)):'Release'}</button></div>
+<div class="card"><h2>Collabs</h2><p class="m">Send a request and they reply by mail next week. Songs with a guest star get a 30% fan boost on release.</p>${cl}</div>`}
+function label(){let h='';
+ if(S.label){const l=LB(S.label.id);h=`<div class="card"><h2>${l.n}</h2><p>${l.tag}</p><p class="m">${S.label.left} release(s) left on your contract. They keep ${l.cut*100}% of streaming money, pay for your releases, and boost your chart scores by ${Math.round((l.boost-1)*100)}%.</p><button class="btn ghost" onclick="leave()">Buy out contract (${money(l.adv*.3)})</button></div>`}
+ else h=`<div class="card"><h2>You are independent</h2><p class="m">You keep all your streaming money, but pay for every release yourself. Labels send scouts once your fame is high enough, or you can audition early. You can sign at any point in your career.</p></div>`;
+ return h+`<div class="card"><h2>Label offers</h2>${LABELS.map(l=>{const ok=S.fame>=l.fame;return `<div class="row"><b>${l.n}</b><div class="m">${l.tag}</div><div class="m">Advance ${money(l.adv)}, ${l.len} releases, keeps ${l.cut*100}%</div>${ok?`<button class="btn" ${S.label?'disabled':''} onclick="sign('${l.id}')">Sign contract</button>`:`<span class="tag bad">Needs fame ${l.fame}</span><div><button class="btn ghost" ${S.label?'disabled':''} onclick="audition('${l.id}')">Audition early (20 energy)</button><span class="m">Chance: ${Math.round(clamp(.05+S.skill*.03+S.fame/(l.fame*3)+S.hype/400,.05,.7)*100)}%</span></div>`}</div>`}).join('')}</div>`}
+function stage(){const a=S.award;let aw='';
+ if(a&&!a.done&&a.noms.length)aw=`<div class="card"><h2>${a.name}</h2><p class="m">You’re nominated for ${a.noms.map(n=>n.cat).join(', ')}.</p><button class="btn" onclick="attend()">Walk the red carpet (15 energy)</button></div>`;
+ else if(a&&a.res)aw=`<div class="card"><h2>${a.name} results</h2>${a.res.map(r=>`<div class="row">${r.won?'🏆 Won':'Nominated for'} ${r.cat} with “${r.w}”</div>`).join('')}</div>`;
+ const fs=FESTS.map((f,i)=>{const bk=S.booked[f.n],pd=S.pend.some(x=>x.k=='fest'&&x.i==i),cd=S.fests[f.n]!=null&&S.week-S.fests[f.n]<26;
+  const b=bk?`<button class="btn" onclick="playFest(${i})">Play your set (25 energy)</button><span class="tag ok">Booked</span>`:pd?`<button class="btn ghost" disabled>Application sent</button>`:cd?`<button class="btn ghost" disabled>Come back later</button>`:`<button class="btn ghost" onclick="applyFest(${i})" ${S.fame>=f.fame*.5?'':'disabled'}>Apply to play</button>`;
+  return `<div class="row"><b>${f.n}</b><div class="m">Pays ${money(f.pay)} or more. Best chance at fame ${f.fame}+. Replies come by mail.</div>${b}</div>`}).join('');
+ return aw+`<div class="card"><h2>Fan meeting</h2><p class="m">Meet your ${S.fandom} in person for fans, merch money and hype.</p><button class="btn" onclick="fanmeet()">Host a fan meeting (20 energy)</button></div>
+<div class="card"><h2>Tours</h2>${TOURS.map((t,i)=>`<div class="row"><b>${t.n}</b><div class="m">${t.cities} cities, ${t.wks} weeks, venues of ${num(t.cap)}, tickets ${money(t.price)}. Needs ${num(t.minFans)} fans.</div><button class="btn" onclick="tour(${i})" ${S.fans>=t.minFans?'':'disabled'}>Hit the road (${40+i*5} energy)</button></div>`).join('')}</div>
+<div class="card"><h2>Festivals</h2>${fs}</div>`}
+function social(){return `<p class="m">Posting is free. You can post once per app each week.</p>`+APPS.map(a=>`<div class="card app" style="border-left-color:${a.c}"><h2>${a.n}</h2><p><b>${num(S.social[a.id])}</b> followers${S.social[a.id]>=10000?' ✔ verified':''}</p><button class="btn" ${S.posted[a.id]===S.week?'disabled':''} onclick="post('${a.id}')">${S.posted[a.id]===S.week?'Posted this week':a.act}</button>${S.feed[a.id].map(c=>`<div class="cm">${esc(c)}</div>`).join('')}</div>`).join('')}
+function mailv(){return `<div class="card"><h2>Inbox</h2>${unread()?`<button class="btn ghost" onclick="readAll()">Mark all as read</button>`:''}${S.mail.length?S.mail.map(m=>`<button class="mrow ${m.read?'':'un'}" onclick="rd(${m.id})"><b>${m.subj}</b><span class="tag ${m.kind=='good'?'ok':m.kind=='bad'?'bad':''}">${m.kind=='good'?'Accepted':m.kind=='bad'?'Declined':'Info'}</span><div class="m">${m.from}, week ${m.wk}</div>${openMail==m.id?`<p style="margin:8px 0 0">${m.body}</p>`:''}</button>`).join(''):'<p class="m">No mail yet.</p>'}</div>`}
+function render(){save();const A=$('#app');
+ if(!S||scr!='game'){A.innerHTML=scr=='setup'?setup():titleView();return}
+ A.innerHTML=`<div class="shell"><aside class="side">${side()}</aside><main>${head()}${({home,studio,label,stage,social,mail:mailv}[tab])()}</main></div>`}
+load();render();
+</script></body></html>
